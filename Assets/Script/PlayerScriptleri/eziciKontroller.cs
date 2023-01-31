@@ -8,6 +8,8 @@ public class eziciKontroller : MonoBehaviour
     GameObject yokOlmaEfekti;
 
     PlayerKontroller playerKontroller;
+    public float kirazinCikmaSansi;
+    public GameObject kirazObje;
 
     private void Awake()
     {
@@ -20,6 +22,12 @@ public class eziciKontroller : MonoBehaviour
             other.transform.parent.gameObject.SetActive(false);
             Instantiate(yokOlmaEfekti, transform.position, transform.rotation);
             playerKontroller.KurbagaÝkiZýpla();
+
+            float cikmaAraligi = Random.Range(0, 100f);
+            if (cikmaAraligi<=kirazinCikmaSansi)
+            {
+                Instantiate(kirazObje, other.transform.position, other.transform.rotation);
+            }
         }
     }
 }

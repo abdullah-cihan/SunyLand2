@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - kurbaga
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Zemin
+  - Player
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: BackGround
+    uniqueID: 2406829513
+    locked: 0
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: TileMaps
+    uniqueID: 3326225405
+    locked: 0
+  - name: efektler
+    uniqueID: 605443429
+    locked: 0
+  - name: "\xC7evre_Elemanlar\u0131"
+    uniqueID: 3725963925
+    locked: 0
+  - name: Player
+    uniqueID: 2952203341
+    locked: 0
