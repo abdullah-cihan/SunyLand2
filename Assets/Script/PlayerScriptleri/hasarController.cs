@@ -17,8 +17,6 @@ public class hasarController : MonoBehaviour
         if (other.tag=="Player")
         {
             PlayerHealController.hasarAl();
-            
-            
         }
     }
 }
