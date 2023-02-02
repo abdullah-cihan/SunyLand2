@@ -1346,7 +1346,7 @@ MonoBehaviour:
   gecerliDurum: 0
   tankObje: {fileID: 1841670237}
   anim: {fileID: 1841670238}
-  hareketHizi: 0
+  hareketHizi: 5
   solHedef: {fileID: 1368090497}
   sagHedef: {fileID: 915927962}
   mermi: {fileID: 0}
@@ -1632,7 +1632,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8568915383780294871, guid: 04644caa04c1b324fa5448b582737193, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.94
+      value: -1.27
       objectReference: {fileID: 0}
     - target: {fileID: 8568915383780294871, guid: 04644caa04c1b324fa5448b582737193, type: 3}
       propertyPath: m_LocalPosition.z
