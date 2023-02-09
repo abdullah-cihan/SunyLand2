@@ -79,7 +79,6 @@ public class PlayerKontroller : MonoBehaviour
                 } 
             }
         }
-       
     }
     public void KurbagaÝkiZýpla()
     {

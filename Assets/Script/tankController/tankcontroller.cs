@@ -26,6 +26,8 @@ public class tankcontroller : MonoBehaviour
     public float darbeSuresi;
     float darbeSayaci;
 
+    public GameObject tankEziciKutu;
+ 
     private void Start()
     {
         gecerliDurum = tankDurumlari.atesEtme;
@@ -37,6 +39,13 @@ public class tankcontroller : MonoBehaviour
         {
             case tankDurumlari.atesEtme:
                 //ateþ edildiðinde olacak durumlar
+                mermiAtmaSayaci -= Time.deltaTime;
+                if (mermiAtmaSayaci<=0)
+                {
+                    mermiAtmaSayaci = mermiAtmaSuresi;
+                    var yeniMermi=Instantiate(mermi, mermiMerkezi.position, mermiMerkezi.rotation);
+                    yeniMermi.transform.localScale = tankObje.localScale;
+                }
                 break;
             case tankDurumlari.darbeAlma:
                 //tank darbe aldýðýnda olacak durumlar.
@@ -58,7 +67,6 @@ public class tankcontroller : MonoBehaviour
                     {
                         tankObje.localScale = new Vector3(1, 1, 1);
                         yonsagMi = false;
-
                         gecerliDurum = tankDurumlari.atesEtme;
                         mermiAtmaSayaci = mermiAtmaSuresi;
                         anim.SetTrigger("hareketiDurdur");
@@ -86,11 +94,11 @@ public class tankcontroller : MonoBehaviour
     }
     public void DarbeALFNC()
     {
+        tankEziciKutu.SetActive(true);
         gecerliDurum = tankDurumlari.darbeAlma;
         darbeSayaci = darbeSuresi;
         anim.SetTrigger("vur");
     }
-
    void HareketiDurdurFNC()
     {
         gecerliDurum = tankDurumlari.atesEtme;
