@@ -15,10 +15,15 @@ public class mayinController : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Destroy(this.gameObject);
-            
-            Instantiate (mayinEfekt, transform.position, transform.rotation);
+            patlamaFnc();
             playerHealController.hasarAl();
         }
+    }
+    public void patlamaFnc()
+    {
+       
+        Destroy(this.gameObject);
+
+        Instantiate(mayinEfekt, transform.position, transform.rotation);
     }
 }

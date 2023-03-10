@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class tankcontroller : MonoBehaviour
 {
-    public enum tankDurumlari{atesEtme,darbeAlma,hareketEtme};
+    public enum tankDurumlari{atesEtme,darbeAlma,hareketEtme,tankSonaErdi};
     public tankDurumlari gecerliDurum;
 
     [SerializeField]
@@ -15,6 +15,10 @@ public class tankcontroller : MonoBehaviour
     public float hareketHizi;
     public Transform solHedef, sagHedef;
     bool yonsagMi;
+    public GameObject mayinObje;
+    public Transform mayinMerkezNoktasi;
+    public float mayinBirakmaSuresi;
+    float mayinBirakmaSayaci;
 
     [Header("AteþEtme")]
     public GameObject mermi;
@@ -25,6 +29,12 @@ public class tankcontroller : MonoBehaviour
     [Header("Darbe")]
     public float darbeSuresi;
     float darbeSayaci;
+
+    [Header("Can Durumu")]
+    public int canDurumu = 5;
+    public GameObject tankPatlamaEfekti;
+    bool yenildiMi;
+    public float mermiSuresiArtir, mayinBirakmaSuresiArtir;
 
     public GameObject tankEziciKutu;
  
@@ -55,6 +65,13 @@ public class tankcontroller : MonoBehaviour
                     if (darbeSayaci<=0)
                     {
                         gecerliDurum = tankDurumlari.hareketEtme;
+                        mayinBirakmaSayaci = 0;
+                        if (yenildiMi)
+                        {
+                            tankObje.gameObject.SetActive(false);
+                            Instantiate(tankPatlamaEfekti, transform.position, transform.rotation);
+                            gecerliDurum = tankDurumlari.tankSonaErdi;
+                        }
                     }
                 }
                 break;
@@ -83,6 +100,12 @@ public class tankcontroller : MonoBehaviour
                         HareketiDurdurFNC();
                     }
                 }
+                mayinBirakmaSayaci -= Time.deltaTime;
+                if (mayinBirakmaSayaci<=0)
+                {
+                    mayinBirakmaSayaci = mayinBirakmaSuresi;
+                    Instantiate(mayinObje,mayinMerkezNoktasi.position,mayinMerkezNoktasi.rotation);
+                }
                 break;
             default:
                 break;
@@ -94,13 +117,34 @@ public class tankcontroller : MonoBehaviour
     }
     public void DarbeALFNC()
     {
-        tankEziciKutu.SetActive(true);
+        
         gecerliDurum = tankDurumlari.darbeAlma;
         darbeSayaci = darbeSuresi;
         anim.SetTrigger("vur");
+
+        mayinController[] mayinlar = FindObjectsOfType<mayinController>();
+        if (mayinlar.Length>0)
+        {
+            foreach (mayinController bulunanMayin in mayinlar)
+            {
+                bulunanMayin.patlamaFnc();
+            }
+        }
+        canDurumu--;
+        if (canDurumu<=0)
+        {
+            yenildiMi = true;
+        }
+        else
+        {
+            mermiAtmaSuresi /= mermiSuresiArtir;
+            mayinBirakmaSuresi /= mayinBirakmaSuresiArtir;
+
+        }
     }
    void HareketiDurdurFNC()
     {
+        tankEziciKutu.SetActive(true);
         gecerliDurum = tankDurumlari.atesEtme;
         mermiAtmaSayaci = mermiAtmaSuresi;
         anim.SetTrigger("hareketiDurdur");
