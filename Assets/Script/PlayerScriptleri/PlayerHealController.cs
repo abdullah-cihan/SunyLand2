@@ -43,12 +43,14 @@ public class PlayerHealController : MonoBehaviour
                 gecerliSaglýk = 0;
                 Instantiate(yokolmaEfekti, transform.position, transform.rotation);
                 gameObject.SetActive(false);
+                sesKontroller.instance.sesEfektiCikar(3);
             }
             else
             {
                 yenilmezlikSayaci = yenilmezlikSuresi;
                 sr.color = new Color(sr.color.r, sr.color.g,sr.color.b,0.5f);
                 playerKontroller.geriTepmeFNC();
+                sesKontroller.instance.sesEfektiCikar(4);
             }
             UIContoller.saglýkDurumunuGuncelle();
 

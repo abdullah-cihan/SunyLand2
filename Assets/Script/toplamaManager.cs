@@ -30,6 +30,7 @@ public class toplamaManager : MonoBehaviour
             Destroy(this.gameObject);
             UIContoller.MucevherGuncelleFNC();
             Instantiate(toplamaEfekti, transform.position, transform.rotation);
+                sesKontroller.instance.sesEfektiCikar(2);
             }
             if (kirazMi)
             {
@@ -39,6 +40,7 @@ public class toplamaManager : MonoBehaviour
                      Destroy(this.gameObject);
                      playerHealController.canArtýrFNC();
                     Instantiate(toplamaEfekti, transform.position, transform.rotation);
+                    sesKontroller.instance.sesEfektiCikar(1);
                 }
             }
         }

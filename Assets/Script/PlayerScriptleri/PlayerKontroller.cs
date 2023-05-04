@@ -69,6 +69,7 @@ public class PlayerKontroller : MonoBehaviour
             if (yerdeMi)
             {
                 rb.velocity = new Vector2(rb.velocity.x, ziplamaGucu);
+                sesKontroller.instance.sesEfektiCikar(5);
             }
             else
             {
@@ -76,6 +77,7 @@ public class PlayerKontroller : MonoBehaviour
                 {
                     rb.velocity = new Vector2(rb.velocity.x, ziplamaGucu);
                     ikiKezZiplayabilirMi = false;
+                    sesKontroller.instance.sesEfektiCikar(5);
                 } 
             }
         }

@@ -24,6 +24,7 @@ public class eziciKontroller : MonoBehaviour
             playerKontroller.KurbagaÝkiZýpla();
 
             float cikmaAraligi = Random.Range(0, 100f);
+            sesKontroller.instance.sesEfektiCikar(0);
             if (cikmaAraligi<=kirazinCikmaSansi)
             {
                 Instantiate(kirazObje, other.transform.position, other.transform.rotation);
